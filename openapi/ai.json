@@ -1827,27 +1827,38 @@
 					"prompt": {
 						"type": "string",
 						"description": "The prompt words used to generate images",
-						"minLength": 1
+						"minLength": 1,
+						"example": "A red fox in a snowy forest at sunrise"
 					},
 					"model": {
 						"type": "string",
 						"default": "nano-banana-fast",
 						"description": "The model used to generate images",
-						"enum": ["nano-banana-fast", "nano-banana-pro", "nano-banana-2", "nano-banana-3"],
-						"minLength": 1
+						"enum": [
+							"nano-banana-fast",
+							"nano-banana-pro",
+							"nano-banana-2",
+							"nano-banana-2-lite",
+							"nano-banana-2.1",
+							"nano-banana-3"
+						],
+						"minLength": 1,
+						"example": "nano-banana-3"
 					},
 					"resolution": {
 						"type": "string",
 						"default": "1K",
-						"description": "The resolution used to generate images",
-						"enum": ["1K", "2K", "4K"],
-						"minLength": 1
+						"description": "Image resolution. `nano-banana-fast` and `nano-banana-2-lite` support 1K only. `nano-banana-pro`, `nano-banana-2`, and `nano-banana-2.1` support 1K, 2K, and 4K. `nano-banana-3` supports all four resolutions, including 8K.",
+						"enum": ["1K", "2K", "4K", "8K"],
+						"minLength": 1,
+						"example": "1K"
 					},
 					"action": {
 						"type": "string",
 						"description": "Action type, edit (modify existing image) or generate (create new image)",
 						"enum": ["edit", "generate"],
-						"minLength": 1
+						"minLength": 1,
+						"example": "generate"
 					},
 					"numImages": {
 						"type": "integer",
@@ -1857,14 +1868,16 @@
 					},
 					"imageUrls": {
 						"type": "array",
-						"description": "The image link that needs to be edited. It can be an accessible HTTP or HTTPS URL, with each image size not exceeding 10MB. If the action is edit, this parameter is required",
+						"description": "Required for `edit`. Provide publicly accessible HTTP or HTTPS image URLs. Each image must be 10 MB or smaller.",
 						"items": {
-							"type": "string"
-						}
+							"type": "string",
+							"format": "uri"
+						},
+						"example": ["https://example.com/images/fox.jpg"]
 					},
 					"aspectRatio": {
 						"type": "string",
-						"description": "The aspect ratio of the image is 1:1 by default",
+						"description": "Image aspect ratio (default: 1:1). Only `nano-banana-2`, `nano-banana-2.1`, and `nano-banana-3` support 1:4, 4:1, 1:8, and 8:1. All models support the other ratios.",
 						"enum": [
 							"21:9",
 							"1:1",
@@ -1880,7 +1893,19 @@
 							"4:1",
 							"1:8",
 							"8:1"
-						]
+						],
+						"example": "1:1"
+					},
+					"background": {
+						"type": "string",
+						"description": "Only available with `nano-banana-3`. Omit this field or use `auto` to keep the default behavior. Use `opaque` for an opaque background or `transparent` for a PNG with an alpha channel. `transparent` is incompatible with `layers: true`.",
+						"enum": ["auto", "opaque", "transparent"],
+						"example": "auto"
+					},
+					"layers": {
+						"type": "boolean",
+						"description": "Only available with `nano-banana-3`. Set to `true` to split the image into raster layers. The opaque background is returned first, followed by transparent foreground layers. Requires `numImages` to be 1 and cannot be used with `background: transparent`.",
+						"example": false
 					}
 				},
 				"required": ["action", "numImages", "prompt"]
