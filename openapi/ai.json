@@ -1479,6 +1479,7 @@
 						"default": "768P",
 						"description": "resolution",
 						"enum": [
+							"720P",
 							"768P",
 							"1080P(minimax-h3 not supported)",
 							"2K（minimax-h3-lite not supported）"
@@ -1832,7 +1833,7 @@
 						"type": "string",
 						"default": "nano-banana-fast",
 						"description": "The model used to generate images",
-						"enum": ["nano-banana-fast", "nano-banana-pro", "nano-banana-2"],
+						"enum": ["nano-banana-fast", "nano-banana-pro", "nano-banana-2", "nano-banana-3"],
 						"minLength": 1
 					},
 					"resolution": {
